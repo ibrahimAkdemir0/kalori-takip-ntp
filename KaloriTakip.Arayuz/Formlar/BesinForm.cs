@@ -8,7 +8,7 @@ namespace KaloriTakip.Arayuz.Formlar;
 /// <summary>Besin ekleme ve düzenleme penceresi. Id 0 ise yeni besindir.</summary>
 public class BesinForm : XtraForm
 {
-    private readonly BesinRepository _besinler;
+    private readonly IRepository<Besin> _besinler;
     private readonly int _id;
     internal readonly TextEdit Ad = new() { Dock = DockStyle.Fill };
     internal readonly SpinEdit Kalori = Bilesen.Sayi(0, 900, 100, true);
@@ -16,7 +16,7 @@ public class BesinForm : XtraForm
     internal readonly SpinEdit Karbonhidrat = Bilesen.Sayi(0, 100, 0, true);
     internal readonly SpinEdit Yag = Bilesen.Sayi(0, 100, 0, true);
 
-    public BesinForm(BesinRepository besinler, Besin? besin = null)
+    public BesinForm(IRepository<Besin> besinler, Besin? besin = null)
     {
         _besinler = besinler;
         AutoScaleDimensions = new SizeF(96, 96);

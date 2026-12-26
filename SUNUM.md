@@ -32,20 +32,26 @@ Veritabanı `%LOCALAPPDATA%\KaloriTakip\kalori.db` dosyasıdır, ilk açılışt
 | Soyutlama | `Kayit.cs` | `abstract class`, doğrudan nesnesi oluşturulamaz |
 | Kalıtım | `OgunKaydi.cs`, `EgzersizKaydi.cs` | İkisi de `Kayit` sınıfından türer |
 | Çok biçimlilik | `KaloriEtkisi()` | Öğünde artı, egzersizde eksi değer döner |
-| Arayüz | `IKaloriHesaplayici.cs`, `IRepository.cs` | Formül veya kayıt yeri değişse de kullanan kod değişmez |
+| Arayüz | `IKaloriHesaplayici.cs`, `IRepository.cs` | Servisler ve formlar arayüzleri kullanır; somut sınıflar yalnızca `Uygulama.cs` içinde seçilir |
 | Generic | `IRepository<T>` | Aynı arayüz besin, kullanıcı ve kayıt için kullanılır |
 
 ```mermaid
 classDiagram
     class Kayit { <<abstract>> +Tarih +KaloriEtkisi()* }
     class IRepository~T~ { <<interface>> +Ekle() +Guncelle() +Sil() +Getir() }
+    class IKullaniciRepository { <<interface>> +AdIleGetir() }
+    class IKayitRepository { <<interface>> +AraligiGetir() }
+    class IKiloRepository { <<interface>> +Kaydet() +Getir() }
     class IKaloriHesaplayici { <<interface>> +GunlukHedef() }
     class SayfaBase { <<abstract>> +Yenile()* }
     Kayit <|-- OgunKaydi
     Kayit <|-- EgzersizKaydi
     IRepository <|.. BesinRepository
-    IRepository <|.. KullaniciRepository
-    IRepository <|.. KayitRepository
+    IRepository <|-- IKullaniciRepository
+    IKullaniciRepository <|.. KullaniciRepository
+    IRepository <|-- IKayitRepository
+    IKayitRepository <|.. KayitRepository
+    IKiloRepository <|.. KiloRepository
     IKaloriHesaplayici <|.. MifflinStJeorHesaplayici
     SayfaBase <|-- AnaSayfa
     SayfaBase <|-- GunlukSayfasi
@@ -53,7 +59,9 @@ classDiagram
     SayfaBase <|-- RaporSayfasi
     SayfaBase <|-- ProfilSayfasi
     TakipServisi --> IKaloriHesaplayici
-    TakipServisi --> KayitRepository
+    TakipServisi --> IKayitRepository
+    KimlikServisi --> IKullaniciRepository
+    KimlikServisi --> IKiloRepository
 ```
 
 ## Hesaplama

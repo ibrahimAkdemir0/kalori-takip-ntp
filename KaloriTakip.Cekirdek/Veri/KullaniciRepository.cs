@@ -3,7 +3,7 @@ using Microsoft.Data.Sqlite;
 
 namespace KaloriTakip.Cekirdek.Veri;
 
-public class KullaniciRepository(Veritabani vt) : IRepository<Kullanici>
+public class KullaniciRepository(Veritabani vt) : IKullaniciRepository
 {
     private const string Sutunlar =
         "Id, KullaniciAdi, SifreOzeti, SifreTuzu, AdSoyad, Cinsiyet, DogumTarihi, BoyCm, KiloKg, Hareket, Hedef";

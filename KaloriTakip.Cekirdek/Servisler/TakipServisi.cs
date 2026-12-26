@@ -5,7 +5,7 @@ using KaloriTakip.Cekirdek.Veri;
 namespace KaloriTakip.Cekirdek.Servisler;
 
 /// <summary>Günlük özetleri ve rapor verilerini hazırlar.</summary>
-public class TakipServisi(KayitRepository kayitlar, IKaloriHesaplayici hesaplayici)
+public class TakipServisi(IKayitRepository kayitlar, IKaloriHesaplayici hesaplayici)
 {
     public GunOzeti Gun(Kullanici k, DateTime tarih) => Aralik(k, tarih, tarih)[0];
 

@@ -2,7 +2,7 @@ using KaloriTakip.Cekirdek.Modeller;
 
 namespace KaloriTakip.Cekirdek.Veri;
 
-public class KiloRepository(Veritabani vt)
+public class KiloRepository(Veritabani vt) : IKiloRepository
 {
     /// <summary>Aynı güne ikinci kez girilen kilo öncekinin yerine geçer.</summary>
     public void Kaydet(int kullaniciId, KiloOlcumu olcum) => vt.Calistir(

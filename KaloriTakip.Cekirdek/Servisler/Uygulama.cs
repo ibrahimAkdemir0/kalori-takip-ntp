@@ -10,14 +10,15 @@ public class Uygulama
     public const string DemoKullaniciAdi = "demo";
     public const string DemoSifre = "demo1234";
 
-    public BesinRepository Besinler { get; }
-    public KullaniciRepository Kullanicilar { get; }
-    public KayitRepository Kayitlar { get; }
-    public KiloRepository Kilolar { get; }
+    public IRepository<Besin> Besinler { get; }
+    public IKullaniciRepository Kullanicilar { get; }
+    public IKayitRepository Kayitlar { get; }
+    public IKiloRepository Kilolar { get; }
     public KimlikServisi Kimlik { get; }
     public TakipServisi Takip { get; }
     public IKaloriHesaplayici Hesaplayici { get; } = new MifflinStJeorHesaplayici();
 
+    // Somut sınıflar yalnızca burada seçilir; servisler ve ekranlar arayüzleri kullanır.
     public Uygulama(string veritabaniYolu)
     {
         var vt = new Veritabani(veritabaniYolu);

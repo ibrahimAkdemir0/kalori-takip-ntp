@@ -5,7 +5,7 @@ using KaloriTakip.Cekirdek.Veri;
 namespace KaloriTakip.Cekirdek.Servisler;
 
 /// <summary>Kayıt ve giriş. Şifreler PBKDF2 ile özetlenerek saklanır.</summary>
-public class KimlikServisi(KullaniciRepository kullanicilar, KiloRepository kilolar)
+public class KimlikServisi(IKullaniciRepository kullanicilar, IKiloRepository kilolar)
 {
     private const int Tekrar = 100_000;
 

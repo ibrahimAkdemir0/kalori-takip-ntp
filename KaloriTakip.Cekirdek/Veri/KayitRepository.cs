@@ -4,7 +4,7 @@ using Microsoft.Data.Sqlite;
 namespace KaloriTakip.Cekirdek.Veri;
 
 /// <summary>Öğün ve egzersizleri tek listede (List&lt;Kayit&gt;) yönetir.</summary>
-public class KayitRepository(Veritabani vt) : IRepository<Kayit>
+public class KayitRepository(Veritabani vt) : IKayitRepository
 {
     private const string Secim = """
         SELECT Id, KullaniciId, Tarih, KayitTuru, Ad, Ogun, Gram, Kalori100, Protein100, Karbonhidrat100, Yag100, Met, KiloKg, Dakika
