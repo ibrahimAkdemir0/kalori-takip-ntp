@@ -133,6 +133,12 @@ public class EkranTestleri
         Assert.Equal(30, rapor.Alinan.Points.Count);
         Assert.Equal(14, rapor.Kilo.Points.Count);
         Goruntule(f, "rapor_30");
+        string pdf = Path.Combine(Environment.GetEnvironmentVariable("KALORI_GORUNTU") ?? Path.GetTempPath(), $"rapor_{Guid.NewGuid():N}.pdf");
+        Assert.True(rapor.PdfYaz(pdf));
+        Assert.StartsWith("%PDF", File.ReadAllText(pdf));
+        using (File.OpenRead(pdf)) Assert.False(rapor.PdfYaz(pdf)); // dosya açıkken program kapanmaz, uyarı verir
+        Assert.Contains("PDF kaydedilemedi", Uyarilar[^1]);
+        if (Environment.GetEnvironmentVariable("KALORI_GORUNTU") == null) File.Delete(pdf);
 
         var profil = f.Sayfalar.OfType<ProfilSayfasi>().Single();
         f.Goster(profil);

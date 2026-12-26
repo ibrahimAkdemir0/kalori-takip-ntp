@@ -23,7 +23,7 @@ public class TakipServisi(IKayitRepository kayitlar, IKaloriHesaplayici hesaplay
     {
         // Çok biçimlilik: listedeki nesnenin türünü sormadan KaloriEtkisi() çağrılır.
         double alinan = liste.Select(x => x.KaloriEtkisi()).Where(x => x > 0).Sum();
-        double yakilan = -liste.Select(x => x.KaloriEtkisi()).Where(x => x < 0).Sum();
+        double yakilan = 0 - liste.Select(x => x.KaloriEtkisi()).Where(x => x < 0).Sum();
         var ogunler = liste.OfType<OgunKaydi>().ToList();
         return new GunOzeti(gun, hesaplayici.GunlukHedef(k, gun), alinan, yakilan,
             ogunler.Sum(o => o.Protein), ogunler.Sum(o => o.Karbonhidrat), ogunler.Sum(o => o.Yag));

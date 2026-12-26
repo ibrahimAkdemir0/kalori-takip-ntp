@@ -15,6 +15,12 @@ Yenen yemekler ve yapılan egzersizler kaydedilir; kalan kalori, besin öğeleri
 
 Veritabanı `%LOCALAPPDATA%\KaloriTakip\kalori.db` dosyasıdır, ilk açılışta kendiliğinden oluşur.
 
+## Rapor ve kurulum
+
+- Proje raporu: [`Rapor/KaloriTakip-Rapor.pdf`](Rapor/KaloriTakip-Rapor.pdf) (Word hali aynı klasörde)
+- Kurulum dosyası: [KaloriTakip-Setup.exe](https://github.com/ibrahimAkdemir0/kalori-takip-ntp/releases/latest)
+- Kurulum dosyasını yeniden üretmek için: `powershell -ExecutionPolicy Bypass -File Kurulum\setup-olustur.ps1`
+
 ## Projeler
 
 | Proje | Görevi |
@@ -78,7 +84,7 @@ Değerler tahminidir, tıbbi öneri değildir.
 1. "Demo ile dene" ile girin, ana sayfadaki kartları gösterin.
 2. Günlük kayıt: yemek ve egzersiz ekleyin, toplamın değişimini gösterin.
 3. Besinler: yeni besin ekleyin, arama yapın.
-4. Rapor: 7 ve 30 günlük grafikleri açın.
+4. Rapor: 7 ve 30 günlük grafikleri açın, "PDF kaydet" ile çıktı alın.
 5. Profil: hedefi değiştirin, günlük kalorinin değiştiğini gösterin.
 6. Kodda `Kayit`, `OgunKaydi` ve `EgzersizKaydi` sınıflarını açıp kalıtımı anlatın.
 

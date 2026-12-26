@@ -95,6 +95,7 @@ public class VeriTestleri : IDisposable
         Assert.Equal(360, oz.Yakilan, 3);
         Assert.Equal(5, oz.Protein, 3);
         Assert.Equal(oz.Hedef + 60, oz.Kalan, 3);
+        Assert.Equal("0", $"{_u.Takip.Gun(k, Bugun.AddDays(-1)).Yakilan:N0}"); // egzersiz yoksa "-0" yazmaz
         Assert.Equal([0d, 150d, 300d], _u.Takip.Aralik(k, Bugun.AddDays(-2), Bugun).Select(g => g.Alinan));
     }
 

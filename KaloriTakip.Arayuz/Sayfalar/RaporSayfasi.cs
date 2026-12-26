@@ -1,3 +1,4 @@
+using System.IO;
 using DevExpress.XtraCharts;
 using DevExpress.XtraEditors;
 using KaloriTakip.Arayuz.Ortak;
@@ -14,6 +15,8 @@ public class RaporSayfasi : SayfaBase
     internal readonly Series Yakilan = new("Yakılan", ViewType.Bar);
     internal readonly Series HedefSerisi = new("Hedef", ViewType.Line);
     internal readonly Series Kilo = new("Kilo (kg)", ViewType.Line);
+    private readonly ChartControl _kaloriGrafigi, _kiloGrafigi;
+    private List<GunOzeti> _gunler = [];
 
     public override string Baslik => "Rapor";
 
@@ -29,12 +32,15 @@ public class RaporSayfasi : SayfaBase
         HedefSerisi.View.Color = Bilesen.Mavi;
         Kilo.View.Color = Bilesen.Mavi;
 
+        _kaloriGrafigi = Grafik("Günlük kalori (kcal)", true, Alinan, Yakilan, HedefSerisi);
+        _kiloGrafigi = Grafik("Kilo değişimi (kg)", false, Kilo);
+
         var t = Izgara(1, Otomatik, Otomatik, Otomatik, new RowStyle(SizeType.Percent, 55), new RowStyle(SizeType.Percent, 45));
         t.Controls.Add(Bilesen.Baslik(Baslik));
-        t.Controls.Add(Sure);
+        t.Controls.Add(Bilesen.ButonSatiri(Sure, Bilesen.Buton("PDF kaydet", PdfKaydet, true)));
         t.Controls.Add(Ozet);
-        t.Controls.Add(Grafik("Günlük kalori (kcal)", true, Alinan, Yakilan, HedefSerisi));
-        t.Controls.Add(Grafik("Kilo değişimi (kg)", false, Kilo));
+        t.Controls.Add(_kaloriGrafigi);
+        t.Controls.Add(_kiloGrafigi);
         Controls.Add(t);
     }
 
@@ -56,7 +62,7 @@ public class RaporSayfasi : SayfaBase
     {
         var son = DateTime.Today;
         var ilk = son.AddDays(1 - (int)Sure.EditValue);
-        var gunler = Uygulama.Takip.Aralik(Kullanici, ilk, son);
+        var gunler = _gunler = Uygulama.Takip.Aralik(Kullanici, ilk, son);
 
         foreach (var s in new[] { Alinan, Yakilan, HedefSerisi, Kilo }) s.Points.Clear();
         foreach (var g in gunler)
@@ -73,5 +79,26 @@ public class RaporSayfasi : SayfaBase
             ? "Bu aralıkta yemek kaydı yok."
             : $"Kayıt girilen gün: {dolu.Count}   |   Ortalama alınan: {dolu.Average(g => g.Alinan):N0} kcal   |   " +
               $"Hedefi aşmayan gün: {dolu.Count(g => g.Kalan >= 0)}";
+    }
+
+    private void PdfKaydet()
+    {
+        using var d = new SaveFileDialog { Filter = "PDF dosyası|*.pdf", FileName = $"Kalori Raporu {DateTime.Today:yyyy-MM-dd}.pdf" };
+        if (d.ShowDialog(FindForm()) == DialogResult.OK && PdfYaz(d.FileName))
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(d.FileName) { UseShellExecute = true });
+    }
+
+    internal bool PdfYaz(string yol)
+    {
+        try
+        {
+            RaporPdf.Kaydet(yol, Kullanici, _gunler, Ozet.Text, _kaloriGrafigi, _kiloGrafigi);
+            return true;
+        }
+        catch (Exception h) when (h is IOException or UnauthorizedAccessException)
+        {
+            Mesaj.Uyar("PDF kaydedilemedi. Dosya başka bir programda açık olabilir.\n" + h.Message);
+            return false;
+        }
     }
 }

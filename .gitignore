@@ -480,3 +480,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Kurulum/setup-olustur.ps1 çıktısı
+/Kurulum/cikti/
