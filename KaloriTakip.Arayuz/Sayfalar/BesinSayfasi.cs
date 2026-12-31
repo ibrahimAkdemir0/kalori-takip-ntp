@@ -29,7 +29,7 @@ public class BesinSayfasi : SayfaBase
 
         var t = Izgara(1, Otomatik, Otomatik, Kalan);
         t.Controls.Add(Bilesen.Baslik(Baslik));
-        t.Controls.Add(Bilesen.ButonSatiri(Bilesen.Buton("Yeni besin", Ekle, true), Bilesen.Buton("Düzenle", Duzenle), Bilesen.Buton("Sil", Sil)));
+        t.Controls.Add(Bilesen.ButonSatiri(Bilesen.Buton("Yeni besin", Ekle, true, Simge.Ekle), Bilesen.Buton("Düzenle", Duzenle, simge: Simge.Duzenle), Bilesen.Buton("Sil", Sil, simge: Simge.Sil)));
         t.Controls.Add(_tablo);
         Controls.Add(t);
     }

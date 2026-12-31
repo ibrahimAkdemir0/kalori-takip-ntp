@@ -8,6 +8,7 @@ using KaloriTakip.Arayuz.Ortak;
 using KaloriTakip.Arayuz.Sayfalar;
 using KaloriTakip.Cekirdek.Modeller;
 using KaloriTakip.Cekirdek.Servisler;
+using KaloriTakip.Cekirdek.YapayZeka;
 
 namespace KaloriTakip.ArayuzTestleri;
 
@@ -28,7 +29,7 @@ public class EkranTestleri
                 Uyarilar.Clear();
                 Mesaj.Uyar = Uyarilar.Add;
                 Mesaj.Sor = _ => true;
-                test(new Uygulama(yol));
+                test(new Uygulama(yol, new BellekAnahtarDeposu(), new SahteYapayZeka()));
             }
             catch (Exception h) { hata = h; }
         });
@@ -88,6 +89,53 @@ public class EkranTestleri
         using (var f = new BesinForm(u.Besinler)) { f.Show(); f.Ad.Text = "MENEMEN"; f.Kaydet(); }
         Assert.Contains("zaten var", Assert.Single(Uyarilar));
     });
+
+    private class SahteYapayZeka : IYapayZeka
+    {
+        public Task<string> YanitAl(string talimat, IReadOnlyList<SohbetMesaji> sohbet, CancellationToken iptal = default) =>
+            sohbet[^1].Metin.Contains("hata")
+                ? Task.FromException<string>(new YapayZekaHatasi("Kota doldu."))
+                : Task.FromResult("Bugün hedefinizin altındasınız. Akşam için ızgara tavuk ve salata uygun olabilir.");
+    }
+
+    [Fact]
+    public void Asistan_yanit_yazar_ve_hatayi_gosterir() => Calistir(u =>
+    {
+        using (var a = new AnahtarForm(u.Anahtarlar))
+        {
+            a.Show();
+            a.Anahtar.Text = "kisa"; a.Kaydet();
+            Assert.Contains("API anahtarı", Assert.Single(Uyarilar));
+            a.Anahtar.Text = "test-anahtari-1234567890"; Goruntule(a, "anahtar"); a.Kaydet();
+        }
+        Assert.Equal("test-anahtari-1234567890", u.Anahtarlar.Oku());
+
+        using var f = new AnaForm(u, u.DemoGiris());
+        f.Show();
+        var asistan = f.Sayfalar.OfType<AsistanSayfasi>().Single();
+        f.Goster(asistan);
+        Assert.True(asistan.Gonder("Kalan kalorime uygun bir öğün öner.").IsCompletedSuccessfully);
+        Assert.Contains("ızgara tavuk", asistan.Ekran.Text);
+        Goruntule(f, "asistan_dolu");
+        asistan.Soru.Text = "hata ver";
+        Assert.True(asistan.Gonder(asistan.Soru.Text).IsCompletedSuccessfully);
+        Assert.Equal("Kota doldu.", Uyarilar[^1]);
+        Assert.Equal("hata ver", asistan.Soru.Text); // soru kaybolmaz
+        Assert.True(asistan.Soru.Enabled);
+    });
+
+    [Fact]
+    public void Anahtar_dosyada_acik_yazilmaz()
+    {
+        string yol = Path.Combine(Path.GetTempPath(), $"kalorianahtar_{Guid.NewGuid():N}");
+        var depo = new WindowsAnahtarDeposu(yol);
+        Assert.Null(depo.Oku());
+        depo.Kaydet("test-anahtari-1234567890");
+        Assert.Equal("test-anahtari-1234567890", depo.Oku());
+        Assert.DoesNotContain("test-anahtari", File.ReadAllText(yol));
+        depo.Sil();
+        Assert.Null(depo.Oku());
+    }
 
     [Fact]
     public void Ana_pencere_tum_akis() => Calistir(u =>

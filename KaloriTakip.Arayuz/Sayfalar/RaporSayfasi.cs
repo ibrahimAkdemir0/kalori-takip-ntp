@@ -37,7 +37,7 @@ public class RaporSayfasi : SayfaBase
 
         var t = Izgara(1, Otomatik, Otomatik, Otomatik, new RowStyle(SizeType.Percent, 55), new RowStyle(SizeType.Percent, 45));
         t.Controls.Add(Bilesen.Baslik(Baslik));
-        t.Controls.Add(Bilesen.ButonSatiri(Sure, Bilesen.Buton("PDF kaydet", PdfKaydet, true)));
+        t.Controls.Add(Bilesen.ButonSatiri(Sure, Bilesen.Buton("PDF kaydet", PdfKaydet, true, Simge.Kaydet)));
         t.Controls.Add(Ozet);
         t.Controls.Add(_kaloriGrafigi);
         t.Controls.Add(_kiloGrafigi);

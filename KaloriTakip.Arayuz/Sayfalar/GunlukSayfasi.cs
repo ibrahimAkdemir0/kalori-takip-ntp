@@ -45,9 +45,9 @@ public class GunlukSayfasi : SayfaBase
             alan.EditValueChanged += (_, _) => OnizlemeYenile();
 
         var ogunKutusu = Kutu("Yemek ekle", Bilesen.FormDuzeni(("Öğün", Ogun), ("Besin", BesinSecici), ("Miktar (g/ml)", Gram),
-            ("Kalori", OgunOnizleme), ("", Bilesen.Buton("Yemeği ekle", OgunEkle, true))));
+            ("Kalori", OgunOnizleme), ("", Bilesen.Buton("Yemeği ekle", OgunEkle, true, Simge.Ekle))));
         var egzersizKutusu = Kutu("Egzersiz ekle", Bilesen.FormDuzeni(("Egzersiz", EgzersizSecici), ("Süre (dk)", Dakika),
-            ("Yakılan", EgzersizOnizleme), ("", Bilesen.Buton("Egzersizi ekle", EgzersizEkle, true))));
+            ("Yakılan", EgzersizOnizleme), ("", Bilesen.Buton("Egzersizi ekle", EgzersizEkle, true, Simge.Ekle))));
 
         var t = Izgara(2, Otomatik, Sabit(270), Kalan, Otomatik);
         t.ColumnStyles[0].Width = 42; t.ColumnStyles[1].Width = 58;
@@ -57,7 +57,7 @@ public class GunlukSayfasi : SayfaBase
         t.Controls.Add(egzersizKutusu, 0, 2);
         t.Controls.Add(_tablo, 1, 1); t.SetRowSpan(_tablo, 2);
         t.Controls.Add(Toplam, 0, 3);
-        t.Controls.Add(Bilesen.ButonSatiri(Bilesen.Buton("Seçili kaydı sil", Sil)), 1, 3);
+        t.Controls.Add(Bilesen.ButonSatiri(Bilesen.Buton("Kaydı sil", Sil, simge: Simge.Sil)), 1, 3);
         Controls.Add(t);
     }
 

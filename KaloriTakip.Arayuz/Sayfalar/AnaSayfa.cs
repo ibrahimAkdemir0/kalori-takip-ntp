@@ -20,6 +20,9 @@ public class AnaSayfa : SayfaBase
     private readonly ChartControl _grafik = new() { Dock = DockStyle.Fill, Margin = new Padding(4) };
     private readonly Series _makrolar = new("Besin öğeleri", ViewType.Doughnut);
 
+    /// <summary>"Kayıt ekle" düğmesine basılınca ana form günlük kayıt sayfasını açar.</summary>
+    public event Action? KayitEkleIstendi;
+
     public override string Baslik => "Ana sayfa";
 
     public AnaSayfa(Uygulama uygulama, Kullanici kullanici) : base(uygulama, kullanici)
@@ -34,7 +37,10 @@ public class AnaSayfa : SayfaBase
         _grafik.Legend.Direction = LegendDirection.LeftToRight;
 
         var t = Izgara(4, Otomatik, Sabit(100), Otomatik, Sabit(34), Kalan);
-        t.Controls.Add(_selam, 0, 0); t.SetColumnSpan(_selam, 4);
+        t.Controls.Add(_selam, 0, 0); t.SetColumnSpan(_selam, 3);
+        var ekle = Bilesen.Buton("Kayıt ekle", () => KayitEkleIstendi?.Invoke(), true, Simge.Ekle);
+        ekle.Anchor = AnchorStyles.Right;
+        t.Controls.Add(ekle, 3, 0);
         t.Controls.Add(HedefKarti, 0, 1);
         t.Controls.Add(AlinanKarti, 1, 1);
         t.Controls.Add(YakilanKarti, 2, 1);

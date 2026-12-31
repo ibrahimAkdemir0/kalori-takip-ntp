@@ -19,7 +19,8 @@ internal static class Program
         Application.ThreadException += (_, e) => Mesaj.Uyar("Beklenmeyen bir hata oluştu:\n" + e.Exception.Message);
 
         string klasor = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        var uygulama = new Uygulama(Path.Combine(klasor, "KaloriTakip", "kalori.db"));
+        var uygulama = new Uygulama(Path.Combine(klasor, "KaloriTakip", "kalori.db"),
+            new WindowsAnahtarDeposu(Path.Combine(klasor, "KaloriTakip", "gemini.anahtar")));
 
         // "Çıkış yap" denirse yeniden giriş ekranı açılır.
         while (true)

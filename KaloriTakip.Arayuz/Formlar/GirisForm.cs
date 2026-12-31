@@ -20,7 +20,7 @@ public class GirisForm : XtraForm
         AutoScaleDimensions = new SizeF(96, 96);
         AutoScaleMode = AutoScaleMode.Dpi;
         Text = "Kalori Takip - Giriş";
-        ClientSize = new Size(470, 270);
+        ClientSize = new Size(680, 320);
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
@@ -32,14 +32,28 @@ public class GirisForm : XtraForm
         demo.ToolTip = "Örnek verili hesap. Veriler yeni bir günde yeniden oluşturulur.";
         AcceptButton = giris;
 
+        var tanitim = new Panel { Dock = DockStyle.Left, Width = 210, BackColor = Bilesen.KoyuYesil, Padding = new Padding(20, 24, 12, 12) };
+        var aciklama = Bilesen.Etiket("Öğün ve egzersizlerinizi kaydedin, günlük hedefinizi takip edin.");
+        var ad = Bilesen.Etiket("Kalori Takip", 18, FontStyle.Bold);
+        foreach (var e in new[] { aciklama, ad })
+        {
+            e.Dock = DockStyle.Top;
+            e.AutoSizeMode = LabelAutoSizeMode.Vertical;
+            e.Appearance.ForeColor = Color.White;
+            e.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            e.Padding = new Padding(0, 0, 0, 10);
+            tanitim.Controls.Add(e);
+        }
+
         var duzen = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 5, Padding = new Padding(16) };
         for (int i = 0; i < 4; i++) duzen.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         duzen.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        duzen.Controls.Add(Bilesen.Baslik("Kalori Takip"));
-        duzen.Controls.Add(Bilesen.Etiket("Devam etmek için giriş yapın."));
+        duzen.Controls.Add(Bilesen.Baslik("Hoş geldiniz"));
+        duzen.Controls.Add(Bilesen.Aciklama("Devam etmek için giriş yapın."));
         duzen.Controls.Add(Bilesen.FormDuzeni(("Kullanıcı adı", KullaniciAdi), ("Şifre", Sifre)));
         duzen.Controls.Add(Bilesen.ButonSatiri(giris, kayit, demo));
         Controls.Add(duzen);
+        Controls.Add(tanitim);
     }
 
     internal void Giris()

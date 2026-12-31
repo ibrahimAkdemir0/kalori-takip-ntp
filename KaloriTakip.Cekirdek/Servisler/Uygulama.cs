@@ -1,6 +1,7 @@
 using KaloriTakip.Cekirdek.Hesaplama;
 using KaloriTakip.Cekirdek.Modeller;
 using KaloriTakip.Cekirdek.Veri;
+using KaloriTakip.Cekirdek.YapayZeka;
 
 namespace KaloriTakip.Cekirdek.Servisler;
 
@@ -16,10 +17,12 @@ public class Uygulama
     public IKiloRepository Kilolar { get; }
     public KimlikServisi Kimlik { get; }
     public TakipServisi Takip { get; }
+    public AsistanServisi Asistan { get; }
+    public IAnahtarDeposu Anahtarlar { get; }
     public IKaloriHesaplayici Hesaplayici { get; } = new MifflinStJeorHesaplayici();
 
     // Somut sınıflar yalnızca burada seçilir; servisler ve ekranlar arayüzleri kullanır.
-    public Uygulama(string veritabaniYolu)
+    public Uygulama(string veritabaniYolu, IAnahtarDeposu anahtarlar, IYapayZeka? yapayZeka = null)
     {
         var vt = new Veritabani(veritabaniYolu);
         Besinler = new BesinRepository(vt);
@@ -28,6 +31,9 @@ public class Uygulama
         Kilolar = new KiloRepository(vt);
         Kimlik = new KimlikServisi(Kullanicilar, Kilolar);
         Takip = new TakipServisi(Kayitlar, Hesaplayici);
+        Anahtarlar = anahtarlar;
+        yapayZeka ??= new GeminiYapayZeka(anahtarlar, new HttpClient { Timeout = TimeSpan.FromSeconds(60) });
+        Asistan = new AsistanServisi(yapayZeka, Takip, Kayitlar);
     }
 
     /// <summary>

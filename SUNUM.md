@@ -1,6 +1,6 @@
 # Kalori Takip Otomasyonu
 
-C# (.NET 10), Windows Forms, DevExpress (deneme sürümü) ve SQLite ile yapılmıştır.
+C# (.NET 10), Windows Forms, DevExpress (deneme sürümü) ve SQLite ile yapılmıştır. Asistan sayfası Google Gemini kullanır.
 
 ## Ne yapar?
 
@@ -14,6 +14,18 @@ Yenen yemekler ve yapılan egzersizler kaydedilir; kalan kalori, besin öğeleri
 3. "Demo ile dene" düğmesi 14 günlük örnek veriyle açar.
 
 Veritabanı `%LOCALAPPDATA%\KaloriTakip\kalori.db` dosyasıdır, ilk açılışta kendiliğinden oluşur.
+
+## Yapay zeka asistanı
+
+Asistan sayfası günü değerlendirir, kalan kaloriye uygun öğün önerir ve soruları yanıtlar.
+
+1. [Google AI Studio](https://aistudio.google.com/apikey) sayfasından kendi API anahtarınızı alın.
+2. Programda Asistan > "API anahtarı" düğmesinden kaydedin.
+
+- Anahtar kodda ve veritabanında yoktur; `%LOCALAPPDATA%\KaloriTakip\gemini.anahtar` dosyasında Windows hesabına bağlı olarak şifrelenir.
+- Soruyla birlikte yaş, cinsiyet, boy, kilo, hareketlilik, hedef, bugünkü kayıtlar ve son 7 günün toplamları gönderilir. Ad ve kullanıcı adı gönderilmez.
+- Ücretsiz kotada gönderilen içeriği Google ürünlerini geliştirmek için kullanabilir.
+- Anahtar veya internet yoksa programın diğer sayfaları çalışmaya devam eder.
 
 ## Rapor ve kurulum
 
@@ -39,6 +51,7 @@ Veritabanı `%LOCALAPPDATA%\KaloriTakip\kalori.db` dosyasıdır, ilk açılışt
 | Kalıtım | `OgunKaydi.cs`, `EgzersizKaydi.cs` | İkisi de `Kayit` sınıfından türer |
 | Çok biçimlilik | `KaloriEtkisi()` | Öğünde artı, egzersizde eksi değer döner |
 | Arayüz | `IKaloriHesaplayici.cs`, `IRepository.cs` | Servisler ve formlar arayüzleri kullanır; somut sınıflar yalnızca `Uygulama.cs` içinde seçilir |
+| Arayüz (yapay zeka) | `IYapayZeka.cs`, `GeminiYapayZeka.cs` | Başka bir servis için yeni bir sınıf yazmak yeterlidir; testler sahte bir sınıf kullanır |
 | Generic | `IRepository<T>` | Aynı arayüz besin, kullanıcı ve kayıt için kullanılır |
 
 ```mermaid
@@ -49,6 +62,7 @@ classDiagram
     class IKayitRepository { <<interface>> +AraligiGetir() }
     class IKiloRepository { <<interface>> +Kaydet() +Getir() }
     class IKaloriHesaplayici { <<interface>> +GunlukHedef() }
+    class IYapayZeka { <<interface>> +YanitAl() }
     class SayfaBase { <<abstract>> +Yenile()* }
     Kayit <|-- OgunKaydi
     Kayit <|-- EgzersizKaydi
@@ -59,10 +73,14 @@ classDiagram
     IKayitRepository <|.. KayitRepository
     IKiloRepository <|.. KiloRepository
     IKaloriHesaplayici <|.. MifflinStJeorHesaplayici
+    IYapayZeka <|.. GeminiYapayZeka
+    AsistanServisi --> IYapayZeka
+    AsistanServisi --> TakipServisi
     SayfaBase <|-- AnaSayfa
     SayfaBase <|-- GunlukSayfasi
     SayfaBase <|-- BesinSayfasi
     SayfaBase <|-- RaporSayfasi
+    SayfaBase <|-- AsistanSayfasi
     SayfaBase <|-- ProfilSayfasi
     TakipServisi --> IKaloriHesaplayici
     TakipServisi --> IKayitRepository

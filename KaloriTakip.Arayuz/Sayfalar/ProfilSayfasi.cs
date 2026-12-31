@@ -21,7 +21,7 @@ public class ProfilSayfasi : SayfaBase
         t.Controls.Add(Bilesen.Baslik(Baslik), 0, 0);
         t.Controls.Add(Bilesen.FormDuzeni(Alanlar.Satirlar), 0, 1);
         t.Controls.Add(Sonuc, 1, 1);
-        t.Controls.Add(Bilesen.ButonSatiri(Bilesen.Buton("Kaydet", Kaydet, true)), 0, 2);
+        t.Controls.Add(Bilesen.ButonSatiri(Bilesen.Buton("Kaydet", Kaydet, true, Simge.Kaydet)), 0, 2);
         Controls.Add(t);
     }
 

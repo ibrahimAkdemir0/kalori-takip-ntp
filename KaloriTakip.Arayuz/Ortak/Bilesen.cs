@@ -15,6 +15,20 @@ public static class Bilesen
     public static readonly Color Mavi = Color.FromArgb(21, 101, 192);
     public static readonly Color Kirmizi = Color.FromArgb(198, 40, 40);
 
+    public static readonly Color KoyuYesil = Color.FromArgb(27, 94, 32);
+    public static readonly Color Gri = Color.FromArgb(100, 100, 100);
+
+    /// <summary>Rengin zeminde kullanılan açık tonu.</summary>
+    public static Color AcikTon(Color r) => Color.FromArgb(255 - (255 - r.R) / 9, 255 - (255 - r.G) / 9, 255 - (255 - r.B) / 9);
+
+    /// <summary>Başlığın altındaki gri açıklama satırı.</summary>
+    public static LabelControl Aciklama(string metin)
+    {
+        var e = Etiket(metin);
+        e.Appearance.ForeColor = Gri;
+        return e;
+    }
+
     public static LabelControl Baslik(string metin) => Etiket(metin, 16, FontStyle.Bold);
 
     public static LabelControl Etiket(string metin, float boyut = 10, FontStyle stil = FontStyle.Regular)
@@ -25,10 +39,16 @@ public static class Bilesen
         return e;
     }
 
-    public static SimpleButton Buton(string metin, Action tiklaninca, bool birincil = false)
+    public static SimpleButton Buton(string metin, Action tiklaninca, bool birincil = false, string? simge = null)
     {
         var b = new SimpleButton { Text = metin, Size = new Size(130, 34), Margin = new Padding(4) };
         if (birincil) b.Appearance.BackColor = Yesil;
+        if (simge != null)
+        {
+            b.ImageOptions.Image = Simge.Ciz(simge, birincil ? Color.White : Gri, 16);
+            b.ImageOptions.ImageToTextAlignment = ImageAlignToText.LeftCenter;
+            b.ImageOptions.ImageToTextIndent = 6;
+        }
         b.Click += (_, _) => tiklaninca();
         return b;
     }
@@ -94,6 +114,9 @@ public static class Bilesen
         g.OptionsMenu.EnableColumnMenu = false;
         g.OptionsCustomization.AllowFilter = false;
         g.OptionsSelection.EnableAppearanceFocusedCell = false;
+        g.RowHeight = 30;
+        g.OptionsView.EnableAppearanceEvenRow = true;
+        g.Appearance.EvenRow.BackColor = Color.FromArgb(247, 250, 247);
         g.FocusRectStyle = DrawFocusRectStyle.RowFocus;
         foreach (var (alan, baslik, bicim) in sutunlar)
         {

@@ -14,7 +14,7 @@ public class VeriTestleri : IDisposable
     public VeriTestleri()
     {
         CultureInfo.CurrentCulture = new CultureInfo("tr-TR"); // virgüllü ondalık ve İ/ı hataları yakalansın
-        _u = new Uygulama(_yol);
+        _u = new Uygulama(_yol, new BellekAnahtarDeposu());
     }
 
     public void Dispose() => File.Delete(_yol);
@@ -77,7 +77,7 @@ public class VeriTestleri : IDisposable
     public void Silinen_ornek_besin_yeniden_acilista_geri_gelmez()
     {
         _u.Besinler.Sil(_u.Besinler.TumunuGetir()[0].Id);
-        Assert.Equal(33, new Uygulama(_yol).Besinler.TumunuGetir().Count);
+        Assert.Equal(33, new Uygulama(_yol, new BellekAnahtarDeposu()).Besinler.TumunuGetir().Count);
     }
 
     [Fact]
